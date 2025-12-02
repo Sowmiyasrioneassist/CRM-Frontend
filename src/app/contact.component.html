@@ -1,0 +1,129 @@
+<div class="contact-form-container">
+  <div class="form-header">
+    <h2>{{ editMode ? 'Edit Contact' : 'Contact Entry Form' }}</h2>
+    <button *ngIf="editMode" type="button" class="close-btn" (click)="cancel()">×</button>
+  </div>
+  
+  <form [formGroup]="form" (ngSubmit)="submit()" class="contact-form">
+    <div class="grid-container">
+      <label>
+        First Name *:
+        <input type="text" formControlName="firstname" />
+        <div class="error" *ngIf="form.get('firstname')?.invalid && form.get('firstname')?.touched">
+          First name is required
+        </div>
+      </label>
+      <label>
+        Last Name *:
+        <input type="text" formControlName="lastname" />
+        <div class="error" *ngIf="form.get('lastname')?.invalid && form.get('lastname')?.touched">
+          Last name is required
+        </div>
+      </label>
+      
+      <label>
+        Mobile Number *:
+        <input type="tel" formControlName="mobilenumber" />
+        <div class="error" *ngIf="form.get('mobilenumber')?.invalid && form.get('mobilenumber')?.touched">
+          Valid mobile number is required
+        </div>
+      </label>
+      <label>
+        Email:
+        <input type="email" formControlName="email" />
+        <div class="error" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+          Please enter a valid email format
+        </div>
+      </label>
+      
+      <label>
+        Date of Birth:
+        <input type="date" formControlName="dateofbirth" />
+      </label>
+      <label>
+        Location *:
+        <select formControlName="locationid">
+          <option value="">--Select Location--</option>
+          <option *ngFor="let loc of locations" [value]="loc.id">{{ loc.location }}</option>
+        </select>
+        <div class="error" *ngIf="form.get('locationid')?.invalid && form.get('locationid')?.touched">
+          Location is required
+        </div>
+      </label>
+      
+      <label>
+        PAN Number:
+        <input type="text" formControlName="pannumber" placeholder="ABCDE1234F" />
+      </label>
+      <label>
+        Aadhar Number:
+        <input type="text" formControlName="aadharnumber" placeholder="1234 5678 9012" />
+      </label>
+      
+      <label>
+        PIN Code:
+        <input type="text" formControlName="pincode" placeholder="123456" />
+      </label>
+      <label>
+        Gender:
+        <select formControlName="gender">
+          <option value="">--Select Gender--</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+      
+      <label>
+        Marital Status:
+        <select formControlName="materialstatus">
+          <option value="">--Select Status--</option>
+          <option value="Single">Single</option>
+          <option value="Married">Married</option>
+          <option value="Divorced">Divorced</option>
+        </select>
+      </label>
+      <label>
+        No. of Dependents:
+        <input type="number" formControlName="noofdependent" min="0" />
+      </label>
+      
+      <label>
+        Reference Name:
+        <input type="text" formControlName="referencename" />
+      </label>
+      <label>
+        Product Name:
+        <input type="text" formControlName="productname" />
+        <input type="text" hidden="true" formControlName="status" value="1"/>
+        <input type="text" hidden="true" formControlName="organizationid" value="1"/>
+        <input type="text" hidden="true" formControlName="createdby" value="1"/>
+        <input type="text" hidden="true" formControlName="createdon" value="1"/>
+      </label>
+      
+      <label class="span-2">
+        Present Address:
+        <textarea formControlName="presentaddress" rows="3"></textarea>
+      </label>
+      <label class="span-2">
+        Permanent Address:
+        <textarea formControlName="permanentaddress" rows="3"></textarea>
+      </label>
+      <label class="span-2">
+        Educational Qualification:
+        <textarea formControlName="educationalqualification" rows="2"></textarea>
+      </label>
+      <label class="span-2">
+        Remarks:
+        <textarea formControlName="remarks" rows="3"></textarea>
+      </label>
+    </div>
+    
+    <div class="buttons">
+      <button type="submit" [disabled]="form.invalid || saving">
+        {{ saving ? 'Saving...' : (editMode ? 'Update Contact' : 'Add Contact') }}
+      </button>
+      <button type="button" class="secondary" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</div>
